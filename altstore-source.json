@@ -19,6 +19,14 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.0.1",
+          "date": "2026-11-28T19:41:37Z",
+          "downloadURL": "https://github.com/ahk335775/iPlay5/releases/download/v1.0.1/iPlay5.ipa",
+          "size": 6127356,
+          "minOSVersion": "17.0",
+          "localizedDescription": "See the release notes on GitHub."
+        },
+        {
           "version": "0.14.6",
           "date": "2026-11-27T07:18:20Z",
           "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.6/iPlay5.ipa",
