@@ -259,6 +259,11 @@ struct StreamView: View {
 				.ignoresSafeArea()
 			}
 
+			if #available(iOS 18.0, *), let session, session.state == .streaming, !marketingScreenshotMode {
+				SubtitleOverlay(engine: session.subtitleEngine, mode: session.settings.displayMode)
+					.ignoresSafeArea()
+			}
+
 			if let session {
 				overlay(for: session)
 			}
