@@ -1,3 +1,4 @@
+
 name: iPlay5
 options:
   deploymentTarget:
@@ -6,12 +7,9 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    # ChiakiKit's simulator slice is arm64 only (Apple silicon Macs)
     "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
-    # Release builds override these from the git tag (scripts/package-ipa.sh)
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
-    # Git ref that Settings › About › Source code links to. Release builds use their tag
     IPLAY5_SOURCE_REF: main
 targets:
   iPlay5:
@@ -22,14 +20,12 @@ targets:
     dependencies:
       - framework: Frameworks/ChiakiKit.xcframework
         embed: false
-    # Signing team and bundle ID live in Config/Local.xcconfig (see Config/Signing.xcconfig)
     configFiles:
       Debug: Config/Signing.xcconfig
       Release: Config/Signing.xcconfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(IPLAY5_BUNDLE_ID)
-        # iPhone and iPad
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: NO
@@ -39,13 +35,11 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: iPlay5
+        CFBundleDisplayName: GameSub
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         IPlay5SourceRef: $(IPLAY5_SOURCE_REF)
         LSRequiresIPhoneOS: true
-        # App Store Connect's export compliance answers (standard algorithms via Mbed TLS,
-        # not distributed in France) need no documentation, so uploads skip the questions
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.games
         UILaunchScreen: {}
@@ -55,7 +49,6 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        # iPad allows every orientation, which also lets it run in Split View and Stage Manager
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown
@@ -63,20 +56,14 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         UIStatusBarHidden: false
         UIViewControllerBasedStatusBarAppearance: true
-        # Lets ProMotion run above 60 Hz
         CADisableMinimumFrameDurationOnPhone: true
-        NSLocalNetworkUsageDescription: iPlay5 finds and connects to your PS5 on the local network for Remote Play.
-        NSMicrophoneUsageDescription: iPlay5 sends your voice to your PS5 for game and party chat when Microphone is on in settings.
-        # Settings › Audio › Keep playing in the background: the game audio carries on in other
-        # apps, which keeps the stream connected. Off, the engine is paused so iOS suspends us
+        NSLocalNetworkUsageDescription: GameSub finds and connects to your PS5 on the local network for Remote Play.
+        NSMicrophoneUsageDescription: GameSub sends your voice to your PS5 for game and party chat when Microphone is on in settings.
         UIBackgroundModes:
           - audio
-        # Game controllers can drive the UI and Game Mode kicks in while streaming
         GCSupportsControllerUserInteraction: true
         GCSupportsGameMode: true
-        # Debug frame captures show up in Files and Finder
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
-        # DualSense is an ExtendedGamepad. App Store Connect rejects any other profile name here
         GCSupportedGameControllers:
           - ProfileName: ExtendedGamepad
