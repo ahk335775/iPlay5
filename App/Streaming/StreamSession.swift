@@ -55,6 +55,7 @@ struct SmoothingStats: Equatable {
 /// One Remote Play connection: chiaki session + decoder + renderer + audio + input.
 @Observable
 final class StreamSession {
+	@ObservationIgnored let subtitleEngine = SubtitleEngine()
 	enum State: Equatable {
 		case idle
 		case connecting
@@ -238,7 +239,10 @@ final class StreamSession {
 
 		let codec = settings.effectiveCodec
 		let decoder = VideoDecoder(hevc: codec == .h265, tenBit: settings.hdr)
-		decoder.onFrame = { [weak renderer] frame in renderer?.display(frame) }
+		decoder.onFrame = { [weak renderer, weak subtitleEngine = self.subtitleEngine] frame in
+			renderer?.display(frame)
+			subtitleEngine?.feed(frame)
+		}
 		self.decoder = decoder
 		configureRenderer()
 		renderer.resetSmoothing()
